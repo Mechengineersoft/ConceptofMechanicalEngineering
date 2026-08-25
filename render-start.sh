@@ -9,6 +9,11 @@ echo "========================================"
 export PORT
 export NODE_ENV="${NODE_ENV:-production}"
 
+# Ensure runtime directories exist (on Free Tier ephemeral FS they
+# disappear between spins; even on Starter plan, first boot needs them).
+mkdir -p server/uploads
+mkdir -p server/client-dist
+
 cd server
 
 echo "  PORT:            ${PORT}"
@@ -17,6 +22,13 @@ echo "  DATABASE_URL:    ${DATABASE_URL:+set (not shown)}"
 echo "  AI_PROVIDER:     ${AI_PROVIDER:-demo}"
 echo "  EMAIL_PROVIDER:  ${EMAIL_PROVIDER:-demo}"
 echo "  STORAGE_PROVIDER:${STORAGE_PROVIDER:-demo}"
+if [ "${NODE_ENV:-}" = "production" ]; then
+  echo ""
+  echo "  ⚠️  STORAGE: demo provider + Free Tier = uploads are EPHEMERAL."
+  echo "     They will be lost on every deploy / restart. Upgrade to a"
+  echo "     paid plan with a persistent disk, or wire STORAGE_PROVIDER=s3"
+  echo "     or supabase for durable file storage."
+fi
 echo ""
 echo "  Starting Express server (client SPA + API)..."
 echo "========================================"

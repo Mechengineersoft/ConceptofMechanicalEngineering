@@ -68,7 +68,11 @@ services:
       - key: DEFAULT_PHONE_NUMBER
         sync: false
 
-    disk:
-      name: uploads
-      mountPath: /opt/render/project/src/server/uploads
-      sizeGB: 1
+    # NOTE: Free Tier doesn't support persistent disks (disks block).
+    # Uploads live in the instance's ephemeral filesystem and will be
+    # wiped on every deploy / restart. Upgrade to Starter plan and
+    # uncomment the disk block below (or add via Render UI) to persist.
+    # disk:
+    #   name: uploads
+    #   mountPath: /opt/render/project/src/server/uploads
+    #   sizeGB: 1
