@@ -1,0 +1,80 @@
+services:
+  - type: web
+    name: mech-engineer-soft
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: "./render-build.sh"
+    startCommand: "./render-start.sh"
+    autoDeploy: yes
+    rootDir: .
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      - key: PORT
+        value: "10000"
+
+      - key: DATABASE_URL
+        sync: false
+
+      - key: SESSION_SECRET
+        generateValue: true
+
+      - key: PUBLIC_SITE_URL
+        sync: false
+
+      - key: CLIENT_ORIGIN
+        sync: false
+
+      - key: VITE_API_URL
+        value: /api
+
+      - key: AI_PROVIDER
+        value: demo
+
+      - key: AI_API_KEY
+        sync: false
+
+      - key: AI_MODEL
+        sync: false
+
+      - key: EMAIL_PROVIDER
+        value: demo
+
+      - key: EMAIL_API_KEY
+        sync: false
+
+      - key: EMAIL_FROM
+        value: notifications@example.com
+
+      - key: EMAIL_REPLY_TO
+        sync: false
+
+      - key: STORAGE_PROVIDER
+        value: demo
+
+      - key: STORAGE_URL
+        sync: false
+
+      - key: STORAGE_KEY
+        sync: false
+
+      - key: CAPTCHA_ENABLED
+        value: "false"
+
+      - key: DEFAULT_WHATSAPP_NUMBER
+        sync: false
+
+      - key: DEFAULT_PHONE_NUMBER
+        sync: false
+
+    domains: []
+    healthCheckPath: /api/health
+    httpPaths:
+      - path: /api/health
+        method: GET
+    disk:
+      name: uploads
+      mountPath: /opt/render/project/src/server/uploads
+      sizeGB: 1

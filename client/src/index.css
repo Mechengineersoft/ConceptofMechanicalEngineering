@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0d17;
+  --bg-radial-1: rgba(124, 92, 255, 0.16);
+  --bg-radial-2: rgba(34, 211, 238, 0.10);
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-border: rgba(255, 255, 255, 0.09);
+  --text: #eef0f8;
+  --text-muted: #9aa1b8;
+}
+
+html.light {
+  --bg: #f4f5fb;
+  --bg-radial-1: rgba(124, 92, 255, 0.10);
+  --bg-radial-2: rgba(34, 211, 238, 0.08);
+  --surface: rgba(255, 255, 255, 0.65);
+  --surface-border: rgba(20, 20, 40, 0.08);
+  --text: #12141f;
+  --text-muted: #565c72;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, var(--bg-radial-1), transparent 45%),
+    radial-gradient(circle at 85% 20%, var(--bg-radial-2), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(124,92,255,0.06), transparent 50%);
+  background-attachment: fixed;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Subtle engineering blueprint grid backdrop */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(124,92,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,92,255,0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* ---------------- Glass card system ---------------- */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.35), inset 0 1px 0 0 rgba(255,255,255,0.04);
+  border-radius: 20px;
+}
+
+.glass-card {
+  @apply glass relative overflow-hidden transition-all duration-300;
+}
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px -12px rgba(124,92,255,0.35), inset 0 1px 0 0 rgba(255,255,255,0.06);
+  border-color: rgba(124,92,255,0.35);
+}
+
+/* Soft glow ring used behind hero art / founder photo / CTAs */
+.glow-ring {
+  position: relative;
+}
+.glow-ring::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle, rgba(124,92,255,0.45), transparent 65%);
+  filter: blur(30px);
+  z-index: -1;
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Floating animation for hero art / founder photo frame */
+.float-anim { animation: float 6s ease-in-out infinite; }
+.float-anim-slow { animation: float 9s ease-in-out infinite; }
+
+/* Depth layers */
+.depth-1 { box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+.depth-2 { box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
+.depth-3 { box-shadow: 0 24px 64px rgba(0,0,0,0.45); }
+
+/* Gradient text for headings */
+.text-gradient {
+  background: linear-gradient(90deg, #a78bfa, #7c5cff 40%, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-white transition-all duration-300;
+  background: linear-gradient(135deg, #7c5cff, #22d3ee);
+  box-shadow: 0 8px 24px -6px rgba(124,92,255,0.6);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px -6px rgba(124,92,255,0.75); }
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-all duration-300 glass;
+  color: var(--text);
+}
+.btn-secondary:hover { transform: translateY(-2px); border-color: rgba(124,92,255,0.4); }
+
+.badge {
+  @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium glass;
+  color: var(--text-muted);
+}
+
+.muted { color: var(--text-muted); }
+
+::selection { background: rgba(124,92,255,0.35); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(124,92,255,0.35); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(124,92,255,0.55); }
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .float-anim, .float-anim-slow, .glow-ring::before, .animate-float, .animate-pulse-glow {
+    animation: none !important;
+  }
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid #7c5cff;
+  outline-offset: 2px;
+}
+
+/* Lesson prose */
+.lesson-prose { line-height: 1.85; font-size: 1.05rem; }
+.lesson-prose h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; }
+.lesson-prose h3 { font-size: 1.2rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+.lesson-prose table { width: 100%; border-collapse: collapse; overflow-x: auto; display: block; }
+.lesson-prose table td, .lesson-prose table th { border: 1px solid var(--surface-border); padding: 0.5rem 0.75rem; }
+
+.formula-card {
+  @apply glass px-5 py-4 font-mono text-lg;
+  border-left: 3px solid #7c5cff;
+}
