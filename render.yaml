@@ -3,17 +3,16 @@ services:
     name: mech-engineer-soft
     runtime: node
     plan: free
+    region: oregon
     branch: main
     buildCommand: "./render-build.sh"
     startCommand: "./render-start.sh"
-    autoDeploy: yes
-    rootDir: .
+    autoDeploy: true
+    healthCheckPath: /api/health
+    numInstances: 1
     envVars:
       - key: NODE_ENV
         value: production
-
-      - key: PORT
-        value: "10000"
 
       - key: DATABASE_URL
         sync: false
@@ -69,11 +68,6 @@ services:
       - key: DEFAULT_PHONE_NUMBER
         sync: false
 
-    domains: []
-    healthCheckPath: /api/health
-    httpPaths:
-      - path: /api/health
-        method: GET
     disk:
       name: uploads
       mountPath: /opt/render/project/src/server/uploads
